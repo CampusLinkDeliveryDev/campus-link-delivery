@@ -16,6 +16,7 @@ import CartProvider from './context/CartProvider'
 import CartPage from './pages/CartPage'
 import CheckoutPage from './pages/CheckoutPage'
 import MyOrdersPage from './pages/MyOrdersPage'
+import OrderPage from './pages/OrderPage'
 
 export default function App(){
   const [session, setSession] = useState(null)
@@ -82,6 +83,10 @@ export default function App(){
       <Route
           path="/customer/orders"
           element={<RoleRoute auth={auth} role="customer"><MyOrdersPage profile={profile} /></RoleRoute>}
+      />
+      <Route
+          path="/customer/orders/:orderNumber"
+          element={<RoleRoute auth={auth} role="customer"><OrderPage profile={profile} /></RoleRoute>}
       /> 
 
       <Route

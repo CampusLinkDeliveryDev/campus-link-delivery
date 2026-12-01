@@ -44,6 +44,7 @@ export default function CheckoutPage({ profile }) {
         <h1>Order placed</h1>
         <p>Estimated delivery in about {placed.estimated_minutes} minutes.</p>
         <p>Total: {formatPrice(placed.total)}</p>
+        <Link to={`/customer/orders/${placed.order_number}`}>Track this order</Link>
       </>
     )
   } else if (cart.items.length === 0) {
