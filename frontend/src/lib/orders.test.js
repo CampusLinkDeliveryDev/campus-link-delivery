@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { orderErrorMessage, toOrderRequest } from './orders'
+import { canCancel, isFinished, orderErrorMessage, toOrderRequest, trackingSteps } from './orders'
 
 const cart = {
   vendor: { id: 1, name: 'Campus Coffee' },
@@ -25,4 +25,24 @@ test('builds the order request without prices', () => {
 test('explains a duplicate pending order', () => {
   expect(orderErrorMessage({ status: 409, message: 'Request failed (409)' }))
     .toBe('You already have a pending order from this vendor.')
+})
+
+test('only pending and accepted orders can be cancelled', () => {
+  expect(canCancel('pending')).toBe(true)
+  expect(canCancel('accepted')).toBe(true)
+  expect(canCancel('picked_up')).toBe(false)
+  expect(canCancel('delivered')).toBe(false)
+})
+
+test('knows when an order is finished', () => {
+  expect(isFinished({ status: 'delivered' })).toBe(true)
+  expect(isFinished({ status: 'cancelled' })).toBe(true)
+  expect(isFinished({ status: 'en_route' })).toBe(false)
+})
+
+test('lists the tracking steps with their times', () => {
+  const steps = trackingSteps({ created_at: '2026-11-23T18:00:00Z', accepted_at: '2026-11-23T18:02:00Z' })
+
+  expect(steps.map((s) => s.label)).toEqual(['Order placed', 'Courier accepted', 'Picked up', 'On the way', 'Delivered'])
+  expect(steps.filter((s) => s.at).length).toBe(2)
 })
