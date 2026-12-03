@@ -65,9 +65,9 @@ test('removes items and empties the cart', () => {
   expect(screen.getByText('Your cart is empty.')).toBeTruthy()
 })
 
-test('checkout stays disabled until ordering is built', () => {
+test('links to checkout', () => {
   renderCart()
   fireEvent.click(screen.getByText('add latte'))
 
-  expect(screen.getByRole('button', { name: 'Checkout' }).disabled).toBe(true)
+  expect(screen.getByRole('link', { name: 'Checkout' }).getAttribute('href')).toBe('/customer/checkout')
 })

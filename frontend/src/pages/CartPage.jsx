@@ -49,8 +49,7 @@ export default function CartPage({ profile }) {
           <p>Subtotal: {formatPrice(subtotal(cart))}</p>
 
           <button onClick={clear}>Clear cart</button>{' '}
-          {/* Enabled in the checkout PR, once POST /api/orders exists */}
-          <button disabled>Checkout</button>
+          <Link to="/customer/checkout">Checkout</Link>
         </>
       )}
     </div>
