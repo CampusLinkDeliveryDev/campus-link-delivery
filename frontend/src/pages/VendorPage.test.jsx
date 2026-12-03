@@ -1,9 +1,10 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, fireEvent, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, expect, test, vi } from 'vitest'
 import { apiFetch } from '../lib/api'
 import { groupByCategory } from '../lib/menu'
 import VendorPage from './VendorPage'
+import CartProvider from '../context/CartProvider'
 
 vi.mock('../lib/api', () => ({ apiFetch: vi.fn() }))
 vi.mock('../lib/supabase', () => ({ supabase: { auth: { signOut: vi.fn() } } }))
@@ -31,9 +32,11 @@ function fakeBackend() {
 function renderVendor(id = '1') {
   render(
     <MemoryRouter initialEntries={[`/customer/vendors/${id}`]}>
+    <CartProvider>
       <Routes>
         <Route path="/customer/vendors/:vendorId" element={<VendorPage profile={profile} />} />
       </Routes>
+    </CartProvider>
     </MemoryRouter>,
   )
 }
@@ -62,4 +65,15 @@ test('shows an error when the vendor cannot be loaded', async () => {
   renderVendor('99')
 
   expect(await screen.findByText("Couldn't load this vendor: Request failed (404)")).toBeTruthy()
+})
+
+test('adds items to the cart', async () => {
+  fakeBackend()
+  renderVendor()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Add Latte' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Add Latte' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Add Muffin' }))
+
+  expect(screen.getByRole('link', { name: 'Cart (3)' })).toBeTruthy()
 })

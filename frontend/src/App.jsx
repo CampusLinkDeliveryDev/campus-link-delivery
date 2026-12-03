@@ -12,6 +12,8 @@ import CustomerDashboard from './pages/CustomerDashboard'
 import CourierDashboard from './pages/CourierDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import VendorPage from './pages/VendorPage'
+import CartProvider from './context/CartProvider'
+import CartPage from './pages/CartPage'
 
 export default function App(){
   const [session, setSession] = useState(null)
@@ -41,6 +43,7 @@ export default function App(){
   const auth = {session, profile, error}
 
   return (
+  <CartProvider key={session?.user?.id ?? 'guest'}>
     <Routes>
 
       <Route path="/login" element={session ? <Navigate to="/" replace /> : <LoginPage/>}/>
@@ -64,6 +67,11 @@ export default function App(){
       <Route
         path="/customer/vendors/:vendorId"
         element={<RoleRoute auth={auth} role="customer"><VendorPage profile={profile} /></RoleRoute>}
+      />
+
+      <Route
+          path="/customer/cart"
+          element={<RoleRoute auth={auth} role="customer"><CartPage profile={profile} /></RoleRoute>}
       /> 
 
       <Route
@@ -81,6 +89,7 @@ export default function App(){
       //Unknown urls redirected to home
       <Route path="*" element={<Navigate to="/" replace/>}/>    
     </Routes>
+  </CartProvider>
   )
   
 }
