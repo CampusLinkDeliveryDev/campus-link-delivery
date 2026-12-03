@@ -11,6 +11,7 @@ import RoleRoute from './components/RoleRoute'
 import CustomerDashboard from './pages/CustomerDashboard'
 import CourierDashboard from './pages/CourierDashboard'
 import AdminDashboard from './pages/AdminDashboard'
+import VendorPage from './pages/VendorPage'
 
 export default function App(){
   const [session, setSession] = useState(null)
@@ -58,6 +59,11 @@ export default function App(){
       <Route
         path="/customer"
         element={<RoleRoute auth={auth} role="customer"><CustomerDashboard profile={profile}/></RoleRoute>} 
+      />
+
+      <Route
+        path="/customer/vendors/:vendorId"
+        element={<RoleRoute auth={auth} role="customer"><VendorPage profile={profile} /></RoleRoute>}
       /> 
 
       <Route
@@ -69,6 +75,8 @@ export default function App(){
         path="/admin"
         element={<RoleRoute auth={auth} role="admin"><AdminDashboard profile={profile}/></RoleRoute>}
       />
+
+
 
       //Unknown urls redirected to home
       <Route path="*" element={<Navigate to="/" replace/>}/>    
